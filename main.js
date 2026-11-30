@@ -1501,5 +1501,32 @@
 
       console.warn("Visitor counter storage unavailable:", error);
     }
+    
   })();
 })(jQuery);
+// Contact Form Submit
+  $("#contactForm").on("submit", function (e) {
+    e.preventDefault(); // Stops page reload
+    $(this).find("button[type='submit']").text("Sending...").prop("disabled", true);
+
+    var names = document.getElementById("contact-name")
+    var email = document.getElementById("contact-email")
+    var message = document.getElementById("contact-message")
+
+    var contact = {
+      names:names.value,
+      email:email.value,
+      message:message,
+
+    }
+
+    localStorage.setItem("contact",JSON.stringify(contact))
+    
+    // Simulate a 1 second network request
+    setTimeout(function() {
+      $("#contactMsg").fadeIn(300);
+      $("#contactForm")[0].reset();
+      $("#contactForm").find("button[type='submit']").html('Send Enquiry <i class="bi bi-arrow-right ms-1"></i>').prop("disabled", false);
+    }, 1000);
+  });
+
