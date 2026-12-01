@@ -1529,4 +1529,3 @@
       $("#contactForm").find("button[type='submit']").html('Send Enquiry <i class="bi bi-arrow-right ms-1"></i>').prop("disabled", false);
     }, 1000);
   });
-
