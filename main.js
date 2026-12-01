@@ -1505,7 +1505,7 @@
   })();
 })(jQuery);
 // Contact Form Submit
-  $("#contactForm").on("submit", function (e) {
+  $("#acContactForm").on("submit", function (e) {
     e.preventDefault(); // Stops page reload
     $(this).find("button[type='submit']").text("Sending...").prop("disabled", true);
 
