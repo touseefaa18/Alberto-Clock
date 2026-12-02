@@ -1449,6 +1449,39 @@
     getVisitorLocation();
   })();
 
+ // Contact Form Submit
+$("#acContactForm").on("submit", function (e) {
+  e.preventDefault(); // Stops page reload
+
+  // Validate required fields since the form uses `novalidate`
+  if (!this.checkValidity()) {
+    this.reportValidity();
+    return;
+  }
+
+  var $form = $(this);
+  var $submitBtn = $form.find("button[type='submit']");
+  var originalBtnHtml = $submitBtn.html();
+
+  $submitBtn.text("Sending...").prop("disabled", true);
+
+  var contact = {
+    name: $("#contact-name").val().trim(),
+    email: $("#contact-email").val().trim(),
+    phone: $("#contact-phone").val().trim(),
+    interest: $("#contact-interest").val(),
+    message: $("#contact-message").val().trim(),
+  };
+
+  localStorage.setItem("contact", JSON.stringify(contact));
+
+  // Simulate a 1 second network request
+  setTimeout(function () {
+    $("#contactMsg").fadeIn(300);
+    $form[0].reset();
+    $submitBtn.html(originalBtnHtml).prop("disabled", false);
+  }, 1000);
+});
   /* =========================================
    STEP 9: ALBERTO WEBSITE VISITOR COUNTER
    ========================================= */
@@ -1501,31 +1534,5 @@
 
       console.warn("Visitor counter storage unavailable:", error);
     }
-    
   })();
 })(jQuery);
-// Contact Form Submit
-  $("#acContactForm").on("submit", function (e) {
-    e.preventDefault(); // Stops page reload
-    $(this).find("button[type='submit']").text("Sending...").prop("disabled", true);
-
-    var names = document.getElementById("contact-name")
-    var email = document.getElementById("contact-email")
-    var message = document.getElementById("contact-message")
-
-    var contact = {
-      names:names.value,
-      email:email.value,
-      message:message,
-
-    }
-
-    localStorage.setItem("contact",JSON.stringify(contact))
-    
-    // Simulate a 1 second network request
-    setTimeout(function() {
-      $("#contactMsg").fadeIn(300);
-      $("#contactForm")[0].reset();
-      $("#contactForm").find("button[type='submit']").html('Send Enquiry <i class="bi bi-arrow-right ms-1"></i>').prop("disabled", false);
-    }, 1000);
-  });
